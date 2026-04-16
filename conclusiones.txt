@@ -1,0 +1,70 @@
+================================================================================
+                   CONCLUSIONES DE LA PRUEBA DE CARGA
+                    FakeStoreApi - Login con k6
+================================================================================
+
+OBJETIVO DE LA PRUEBA:
+----------------------
+Se construyo una prueba de carga parametrizada para el endpoint de login de
+FakeStoreApi, usando credenciales desde un archivo CSV y con una meta minima
+esperada de 20 TPS.
+
+
+DISENO DE LA PRUEBA:
+--------------------
+1. Se utiliza k6 para ejecutar un escenario de carga
+2. La prueba corre con 20 VUs durante 1 minuto
+3. Las solicitudes se parametrizan con credenciales desde CSV
+4. Se valida:
+   - Tiempo de respuesta
+   - Tasa de errores
+
+
+UMBRALES EVALUADOS:
+-------------------
+1. TPS objetivo: 20
+2. Tiempo de respuesta aceptable: 1.5 segundos en el 95% de las peticiones
+3. Tasa de error aceptable: menor al 3%
+
+
+RESULTADOS OBTENIDOS (EJECUCION REAL):
+-------------------------------------
+Ejecucion: perfil load con control de tasa (constant-arrival-rate) durante 1 minuto
+Endpoint: POST https://fakestoreapi.com/auth/login
+Criterio de exito del login: HTTP 201
+
+Resumen de metricas (k6):
+1. TPS / Throughput observado: 20.87718 req/s (1261 requests totales)
+2. Tiempo de respuesta p95: 422.02 ms
+3. Tasa de error (status != 201): 0.00%
+4. http_req_failed: 0.00%
+
+
+CONCLUSION FINAL:
+-----------------
+1. Tiempo de respuesta (p95 < 1.5s): CUMPLE
+2. Tasa de error (< 3%): CUMPLE
+3. TPS objetivo (>= 20): CUMPLE (observado: 20.87 req/s)
+
+
+ENTREGABLE:
+-----------
+El proyecto incluye las instrucciones necesarias y un script completo para
+realizar la prueba de carga con k6.
+
+
+ESCALABILIDAD APLICADA:
+-----------------------
+1. La solucion de k6 fue organizada en `performance/k6`
+2. Se separaron tests, configuracion, librerias y datos
+3. Los perfiles y umbrales son reutilizables para nuevos escenarios
+4. Se mantiene compatibilidad con `k6_login_test.js` para no romper
+   ejecuciones existentes
+
+
+INFORMACION TECNICA:
+--------------------
+Herramienta: k6
+Escenario: Login de FakeStoreApi
+Fuente de datos: archivo CSV de credenciales
+Metricas clave: TPS, tiempo de respuesta y tasa de error
